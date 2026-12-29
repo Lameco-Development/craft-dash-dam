@@ -78,6 +78,10 @@ final class CraftHarness
             }
         }
 
+        // Craft refreshes its license info over HTTP in a shutdown function, on an app the
+        // harness has already torn down by then, unless it runs in the test environment.
+        defined('YII_ENV') || define('YII_ENV', 'test');
+
         // No Yii error handler: PHPUnit must keep owning the process's error handling, or
         // every test that boots Craft is flagged risky for swapping the global handlers.
         defined('YII_ENABLE_ERROR_HANDLER') || define('YII_ENABLE_ERROR_HANDLER', false);
